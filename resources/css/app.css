@@ -1,0 +1,113 @@
+@import 'tailwindcss';
+
+@source '../views';
+@source '../js';
+@source '../../app';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+    --color-primary: var(--c-primary);
+    --color-primary-soft: var(--c-primary-soft);
+    --color-secondary: var(--c-secondary);
+    --color-accent: var(--c-accent);
+    --color-bg: var(--c-bg);
+    --color-surface: var(--c-surface);
+    --color-surface-2: var(--c-surface-2);
+    --color-ink: var(--c-text);
+    --color-muted: var(--c-muted);
+    --color-line: var(--c-line);
+    --font-heading: var(--f-heading);
+    --font-body: var(--f-body);
+    --font-sans: var(--f-body);
+    --radius-card: var(--r-card);
+}
+
+@layer base {
+    html {
+        font-size: calc(var(--fs-mobile) * var(--fs-scale, 1));
+        -webkit-tap-highlight-color: transparent;
+    }
+    @media (min-width: 768px) {
+        html { font-size: calc(var(--fs-desktop) * var(--fs-scale, 1)); }
+    }
+    body {
+        font-family: var(--f-body);
+        background: var(--c-bg);
+        color: var(--c-text);
+        line-height: var(--lh);
+        -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, h4, .font-heading { font-family: var(--f-heading); line-height: 1.4; }
+    [x-cloak] { display: none !important; }
+    input, select, textarea, button { font-family: inherit; }
+    ::selection { background: var(--c-primary-soft); }
+}
+
+@utility card { @apply bg-surface border border-line rounded-card shadow-[0_1px_3px_rgba(60,40,10,.06),0_6px_20px_-12px_rgba(60,40,10,.12)]; }
+@utility card-pad { @apply p-4 md:p-5; }
+@utility card-title { @apply font-heading text-lg font-bold text-ink; }
+@utility btn { @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-[0.95rem] font-semibold transition active:scale-[.98] disabled:opacity-50 disabled:pointer-events-none whitespace-nowrap; }
+@utility btn-sm { @apply px-3 py-1.5 text-sm rounded-lg; }
+@utility btn-primary { @apply btn bg-primary text-white hover:brightness-110 shadow-sm; }
+@utility btn-secondary { @apply btn bg-secondary text-white hover:brightness-110; }
+@utility btn-outline { @apply btn border border-line bg-surface text-ink hover:bg-surface-2; }
+@utility btn-ghost { @apply btn text-ink hover:bg-surface-2; }
+@utility btn-danger { @apply btn bg-red-600 text-white hover:bg-red-700; }
+@utility btn-wa { @apply btn bg-[#25D366] text-white hover:brightness-105; }
+@utility label { @apply block text-sm font-semibold text-ink mb-1; }
+@utility hint { @apply text-xs text-muted mt-1; }
+@utility input { @apply block w-full rounded-xl border border-line bg-surface px-3.5 py-2.5 text-ink placeholder:text-muted/70 outline-none transition focus:border-primary focus:ring-4 focus:ring-primary/15; }
+@utility checkbox { @apply size-5 rounded border-line text-primary accent-[var(--c-primary)]; }
+@utility badge { @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-semibold whitespace-nowrap; }
+@utility badge-green { @apply badge bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300; }
+@utility badge-red { @apply badge bg-red-100 text-red-800 dark:bg-red-900/40 dark:text-red-300; }
+@utility badge-amber { @apply badge bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300; }
+@utility badge-blue { @apply badge bg-sky-100 text-sky-800 dark:bg-sky-900/40 dark:text-sky-300; }
+@utility badge-gray { @apply badge bg-stone-100 text-stone-700 dark:bg-stone-800 dark:text-stone-300; }
+@utility badge-purple { @apply badge bg-violet-100 text-violet-800 dark:bg-violet-900/40 dark:text-violet-300; }
+@utility table-wrap { @apply overflow-x-auto -mx-4 md:mx-0; }
+@utility tbl { @apply w-full text-sm; }
+@utility tabs { @apply flex gap-1 overflow-x-auto no-scrollbar border-b border-line; }
+@utility tab { @apply px-3.5 py-2 text-sm font-semibold text-muted border-b-2 border-transparent whitespace-nowrap; }
+@utility tab-active { @apply text-primary border-primary; }
+@utility chip { @apply inline-flex items-center gap-1 rounded-full border border-line bg-surface px-3 py-1 text-sm; }
+@utility chip-active { @apply bg-primary text-white border-primary; }
+@utility skeleton { @apply rounded-lg bg-line/60 animate-pulse; }
+@utility page-title { @apply font-heading text-xl md:text-2xl font-bold text-ink; }
+@utility link { @apply text-primary font-semibold hover:underline; }
+@utility divider { @apply border-t border-line my-4; }
+@utility stat-num { @apply font-heading text-2xl font-bold text-ink; }
+@utility empty { @apply text-center text-muted py-10; }
+@layer components {
+    select.input { @apply pr-8; }
+    .tbl th { @apply text-left font-semibold text-muted px-3 py-2.5 border-b border-line whitespace-nowrap; }
+    .tbl td { @apply px-3 py-2.5 border-b border-line/70 align-top; }
+    .tbl tr:hover td { @apply bg-surface-2/60; }
+}
+
+@utility no-scrollbar {
+    scrollbar-width: none;
+    &::-webkit-scrollbar { display: none; }
+}
+
+.page-enter { animation: page-in .28s ease-out both; }
+@keyframes page-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.prose-draft { line-height: 1.9; }
+.prose-draft p { margin: 0 0 .7em; }
+.prose-draft h1, .prose-draft h2, .prose-draft h3 { text-align: center; font-weight: 700; margin: .4em 0 .6em; }
+.prose-draft table { width: 100%; border-collapse: collapse; }
+.prose-draft td, .prose-draft th { border: 1px solid #999; padding: 4px 6px; }
+
+/* FullCalendar adjustments */
+.fc { --fc-border-color: var(--c-line); --fc-today-bg-color: var(--c-primary-soft); --fc-page-bg-color: var(--c-surface); font-size: .85rem; }
+.fc .fc-toolbar-title { font-family: var(--f-heading); font-size: 1.1rem; }
+.fc .fc-button-primary { background: var(--c-primary); border-color: var(--c-primary); }
+.fc .fc-button-primary:not(:disabled).fc-button-active, .fc .fc-button-primary:not(:disabled):active { background: var(--c-secondary); border-color: var(--c-secondary); }
+.fc-event { cursor: pointer; }
+
+@media print {
+    .no-print { display: none !important; }
+    body { background: #fff !important; }
+    .card { box-shadow: none !important; border: 0 !important; }
+}

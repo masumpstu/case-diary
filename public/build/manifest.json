@@ -1,0 +1,135 @@
+{
+  "_internal-DsZweeHO.js": {
+    "file": "assets/internal-DsZweeHO.js",
+    "name": "internal",
+    "imports": [
+      "node_modules/@fullcalendar/core/index.js"
+    ]
+  },
+  "node_modules/@fullcalendar/core/index.js": {
+    "file": "assets/core-D4fXxTHS.js",
+    "name": "core",
+    "src": "node_modules/@fullcalendar/core/index.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.js"
+    ]
+  },
+  "node_modules/@fullcalendar/core/locales/bn.js": {
+    "file": "assets/bn-BDB_HoQR.js",
+    "name": "bn",
+    "src": "node_modules/@fullcalendar/core/locales/bn.js",
+    "isDynamicEntry": true
+  },
+  "node_modules/@fullcalendar/daygrid/index.js": {
+    "file": "assets/daygrid-DPYJR1Zw.js",
+    "name": "daygrid",
+    "src": "node_modules/@fullcalendar/daygrid/index.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "node_modules/@fullcalendar/core/index.js",
+      "_internal-DsZweeHO.js"
+    ]
+  },
+  "node_modules/@fullcalendar/interaction/index.js": {
+    "file": "assets/interaction-BVni9RIE.js",
+    "name": "interaction",
+    "src": "node_modules/@fullcalendar/interaction/index.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "node_modules/@fullcalendar/core/index.js"
+    ]
+  },
+  "node_modules/@fullcalendar/list/index.js": {
+    "file": "assets/list-D-iZXcbU.js",
+    "name": "list",
+    "src": "node_modules/@fullcalendar/list/index.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "node_modules/@fullcalendar/core/index.js"
+    ]
+  },
+  "node_modules/@fullcalendar/timegrid/index.js": {
+    "file": "assets/timegrid-Bj_N9uhZ.js",
+    "name": "timegrid",
+    "src": "node_modules/@fullcalendar/timegrid/index.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "node_modules/@fullcalendar/core/index.js",
+      "_internal-DsZweeHO.js"
+    ]
+  },
+  "node_modules/canvg/lib/index.es.js": {
+    "file": "assets/index.es-DMMdVoa_.js",
+    "name": "index.es",
+    "src": "node_modules/canvg/lib/index.es.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.js",
+      "node_modules/jspdf/dist/jspdf.es.min.js"
+    ]
+  },
+  "node_modules/dompurify/dist/purify.es.mjs": {
+    "file": "assets/purify.es-BE41VYJF.js",
+    "name": "purify.es",
+    "src": "node_modules/dompurify/dist/purify.es.mjs",
+    "isDynamicEntry": true
+  },
+  "node_modules/html2canvas/dist/html2canvas.js": {
+    "file": "assets/html2canvas-asyBT1bs.js",
+    "name": "html2canvas",
+    "src": "node_modules/html2canvas/dist/html2canvas.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.js"
+    ]
+  },
+  "node_modules/jspdf/dist/jspdf.es.min.js": {
+    "file": "assets/jspdf.es.min-pJ6Rtnqi.js",
+    "name": "jspdf.es.min",
+    "src": "node_modules/jspdf/dist/jspdf.es.min.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.js"
+    ],
+    "dynamicImports": [
+      "node_modules/html2canvas/dist/html2canvas.js",
+      "node_modules/dompurify/dist/purify.es.mjs",
+      "node_modules/canvg/lib/index.es.js"
+    ]
+  },
+  "node_modules/tesseract.js/src/index.js": {
+    "file": "assets/src-uI0wkP1H.js",
+    "name": "src",
+    "src": "node_modules/tesseract.js/src/index.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.js"
+    ]
+  },
+  "resources/css/app.css": {
+    "file": "assets/app-F2xr0W4z.css",
+    "name": "app",
+    "names": [
+      "app.css"
+    ],
+    "src": "resources/css/app.css",
+    "isEntry": true
+  },
+  "resources/js/app.js": {
+    "file": "assets/app-CgZSTKbL.js",
+    "name": "app",
+    "src": "resources/js/app.js",
+    "isEntry": true,
+    "dynamicImports": [
+      "node_modules/tesseract.js/src/index.js",
+      "node_modules/jspdf/dist/jspdf.es.min.js",
+      "node_modules/@fullcalendar/core/index.js",
+      "node_modules/@fullcalendar/daygrid/index.js",
+      "node_modules/@fullcalendar/timegrid/index.js",
+      "node_modules/@fullcalendar/list/index.js",
+      "node_modules/@fullcalendar/interaction/index.js",
+      "node_modules/@fullcalendar/core/locales/bn.js"
+    ]
+  }
+}
